@@ -1,0 +1,5 @@
+# Preserve the mod's original line endings and UTF-16 localization files.
+/LM/** -text
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

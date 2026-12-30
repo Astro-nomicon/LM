@@ -1,0 +1,10 @@
+.vscode/
+/.idea/
+*.log
+*~
+Thumbs.db
+Desktop.ini
+/LM/for kot/
+/LM/next/
+/LM/itemversion.lua
+/LM/publishedfileid.lua
