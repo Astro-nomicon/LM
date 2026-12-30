@@ -6,8 +6,8 @@
 
 ## Установка локальной версии
 
-1. Распакуйте архив и откройте `LM-main`.
-2. Скопируйте папку `LM` в `Forts\data\mods\`. Проверьте, что файл `mod.lua` находится по пути `Forts\data\mods\LM\mod.lua`.
+1. Распакуйте архив и найдите папку, в которой лежат файлы `mod.lua` и `displayname.lua`.
+2. Скопируйте эту папку в `Forts\data\mods\` и назовите её `LM`. Проверьте, что файл `mod.lua` находится по пути `Forts\data\mods\LM\mod.lua`.
 3. Запустите Forts и выберите **ЛМ 2 (локальные мемы)** при создании матча. Если установлена версия из Workshop, включите только одну из двух копий.
 
 ## Лимит пива
@@ -20,4 +20,4 @@
 | II | Гротовуха | `core2` |
 | III | Бойзовуха | `core3` |
 
-В [списке устройств](LM/devices/device_list.lua) у каждого уровня установлены `PopulationCap = 5` и `SharePopulationCapWithUpgrades = true`. Дополнительная связь `core → core3` с требованием `core3` сохраняет видимость улучшения с уровня II до III в интерфейсе. Возврат ресурсов обрабатывает [OnDeviceCreated](LM/script.lua).
+В [списке устройств](devices/device_list.lua) у каждого уровня установлены `PopulationCap = 5` и `SharePopulationCapWithUpgrades = true`. Дополнительная связь `core → core3` с требованием `core3` сохраняет видимость улучшения с уровня II до III в интерфейсе. Возврат ресурсов обрабатывает [OnDeviceCreated](script.lua).
