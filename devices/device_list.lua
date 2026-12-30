@@ -37,12 +37,25 @@ CreateDevice(true,	"maxwell",		nil,	true,	{{"core2"},{"core3"}},			1,		false,	fa
 CreateDevice(true,	"kolenval",		nil,	true,	{{"core2"},{"core3"}},			1,		false,	false,	true,	60,	800,	7500,	false,	"maxwell")
 --CreateUpgrades(SaveName,Enabled,SaveNameUP,Prerequisite,BuildDuration,MetalCost,EnergyCost)
 CreateUpgrades("core",		true,	"core2",			nil,		nil,	nil,	nil)
--- Keep the core3 self-prerequisite so its upgrade is visible on core2 in the HUD.
-CreateUpgrades("core",		true,	"core3",			"core3",	nil,	nil,	nil)
+-- Legacy HUD workaround. core3.UpgradeFrom now makes tier III visible on tier II.
+--CreateUpgrades("core",		true,	"core3",			"core3",	nil,	nil,	nil)
 CreateUpgrades("sandbags",	true,	"potatobags",		nil,		0.1,	0,		0)
 CreateUpgrades("potatobags",false,	"potatobags1",		nil,		0.1,	0,		0)
 MarineBruhSystem = FindDevice("potatobags1")
 MarineBruhSystem.Icon = "potatobags-icon"
-CreateUpgrades("core2",		true,	"core3",			nil,		nil,	nil,	nil)
+--CreateUpgrades("core2",		true,	"core3",			nil,		nil,	nil,	nil)
+local core2 = FindDevice("core2")
+local core3 = FindDevice("core3")
+core3.UpgradeFrom =
+{
+	{
+		Enabled = true,
+		SaveName = core2.SaveName,
+		Prerequisite = core3.Prerequisite,
+		BuildDuration = core3.BuildTimeComplete - core2.BuildTimeComplete,
+		MetalCost = core3.MetalCost - core2.MetalCost,
+		EnergyCost = core3.EnergyCost - core2.EnergyCost,
+	},
+}
 
 

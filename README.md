@@ -20,4 +20,4 @@
 | II | Гротовуха | `core2` |
 | III | Бойзовуха | `core3` |
 
-В [списке устройств](devices/device_list.lua) у каждого уровня установлены `PopulationCap = 5` и `SharePopulationCapWithUpgrades = true`. Дополнительная связь `core → core3` с требованием `core3` сохраняет видимость улучшения с уровня II до III в интерфейсе. Возврат ресурсов обрабатывает [OnDeviceCreated](script.lua).
+В [списке устройств](devices/device_list.lua) у каждого уровня установлены `PopulationCap = 5` и `SharePopulationCapWithUpgrades = true`. Переход `core → core2` задан в `Upgrades` первого уровня, а `core2 → core3` — в `UpgradeFrom` третьего. Кнопка улучшения до Бойзовухи появляется у Гротовухи без прямой связи между первым и третьим уровнями. Возврат ресурсов обрабатывает [OnDeviceCreated](script.lua).
