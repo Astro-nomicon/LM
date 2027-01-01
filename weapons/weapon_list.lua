@@ -23,7 +23,7 @@ end
 
 --CreateWeapon(Enabled,SaveName,FileName,GroupButton,AnimationScript,Prerequisite,PopulationCap,MaxWeaponGroupSize,BuildOnGroundOnly,IgnitePlatformOnDestruct,MaxSpotterAssistance,BuildTimeComplete,MetalCost,EnergyCost,CompatibleGroupTypes,itsUP,where)
 ----------T0----------
-CreateWeapon(		true,"bdsmpoon",	nil,	nil,	false,	nil,nil,nil,false,false,0,45,200,3800,nil,false,{"sniper",1})
+CreateWeapon(		false,"bdsmpoon",	nil,	nil,	false,	nil,nil,nil,false,false,0,45,200,3800,nil,false,{"sniper",1})
 CreateWeapon(		true,"thruster",	nil,	nil,	false,	nil,nil,nil,false,false,0,2,20,400,nil,false,{"bdsmpoon",1})
 CreateWeapon(		true,"ads",			nil,	nil,	false,	nil,2,	1,	false,false,0,16,100,500,nil,false,{"thruster",1})
 ADS = FindWeapon("ads")
